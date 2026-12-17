@@ -1,5 +1,5 @@
 package com.mycompany.sistem_distribusi.model.enums;
-
+    
 
 public enum KategoriKurir {
     REGULER(70, 500),
