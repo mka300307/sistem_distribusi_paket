@@ -4,10 +4,26 @@
  */
 package com.mycompany.sistem_distribusi.strukturdata;
 
+import com.mycompany.sistem_distribusi.model.Paket;
+
 /**
  *
  * @author attau
  */
 public class NodePaket {
-    
+    Paket data;
+    NodePaket berikut;
+
+    public NodePaket(Paket data) {
+        this.data = data;
+        this.berikut = null;
+    }
+
+    public Paket getData() {
+        return data;
+    }
+
+    public NodePaket getBerikut() {
+        return berikut;
+    }
 }
