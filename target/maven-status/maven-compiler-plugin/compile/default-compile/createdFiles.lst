@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 com\mycompany\sistem_distribusi\graph\PriorityQueue.class
 com\mycompany\sistem_distribusi\graph\DataGraph.class
 com\mycompany\sistem_distribusi\view\ManagePaketUI.class
@@ -17,3 +18,20 @@ com\mycompany\sistem_distribusi\services\RuteService.class
 com\mycompany\sistem_distribusi\strukturdata\SllPaket.class
 com\mycompany\sistem_distribusi\services\PaketService.class
 com\mycompany\sistem_distribusi\view\DashboardPaketUI.class
+=======
+com\mycompany\sistem_distribusi\model\Penerima.class
+com\mycompany\sistem_distribusi\model\Vertex.class
+com\mycompany\sistem_distribusi\model\RiwayatStatus.class
+com\mycompany\sistem_distribusi\view\ManageKurir.class
+com\mycompany\sistem_distribusi\model\Penugasan.class
+com\mycompany\sistem_distribusi\view\Login.class
+com\mycompany\sistem_distribusi\model\Penilaian.class
+com\mycompany\sistem_distribusi\Sistem_distribusi.class
+com\mycompany\sistem_distribusi\model\enums\KategoriKurir.class
+com\mycompany\sistem_distribusi\model\enums\StatusPenugasan.class
+com\mycompany\sistem_distribusi\model\enums\StatusPaket.class
+com\mycompany\sistem_distribusi\model\Kurir.class
+com\mycompany\sistem_distribusi\model\Edge.class
+com\mycompany\sistem_distribusi\model\enums\StatusKurir.class
+com\mycompany\sistem_distribusi\model\Paket.class
+>>>>>>> 08c58fbc653388bdab1e796f7fe44f1a647bd08d
