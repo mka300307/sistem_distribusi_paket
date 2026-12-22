@@ -28,39 +28,29 @@ public class DashboardPaketUI extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jScrollPane1 = new javax.swing.JScrollPane();
-        tblDashboardPaket = new javax.swing.JTable();
         btnManagePaket = new javax.swing.JButton();
-        btnSearchPaket = new javax.swing.JButton();
-        tfSearchPaket = new javax.swing.JTextField();
-        jLabel1 = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tblManagePaket = new javax.swing.JTable();
         jMenuBar1 = new javax.swing.JMenuBar();
         jmDashboardPaket = new javax.swing.JMenu();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        tblDashboardPaket.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null}
-            },
-            new String [] {
-                "No. Resi", "Penerima", "Lokasi", "Berat (KG)", "Jarak", "Ongkos", "Status"
-            }
-        ));
-        jScrollPane1.setViewportView(tblDashboardPaket);
-
         btnManagePaket.setText("Manage Paket");
         btnManagePaket.addActionListener(this::btnManagePaketActionPerformed);
 
-        btnSearchPaket.setText("Cari");
-        btnSearchPaket.addActionListener(this::btnSearchPaketActionPerformed);
-
-        tfSearchPaket.setText("Masukkan No.Resi");
-
-        jLabel1.setText("List Paket :");
+        tblManagePaket.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null, null}
+            },
+            new String [] {
+                "No. Resi", "Penerima", "ID Kurir", "Tujuan", "Jarak", "Berat (Kg)", "Kategori", "Harga", "Status", "Ongkir"
+            }
+        ));
+        jScrollPane1.setViewportView(tblManagePaket);
 
         jmDashboardPaket.setText("File");
         jMenuBar1.add(jmDashboardPaket);
@@ -72,20 +62,10 @@ public class DashboardPaketUI extends javax.swing.JFrame {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 486, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 0, Short.MAX_VALUE))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addGap(0, 0, Short.MAX_VALUE)
-                        .addComponent(btnManagePaket))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addComponent(jLabel1)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(tfSearchPaket, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnSearchPaket)))
+                    .addComponent(btnManagePaket, javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 573, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap())
         );
         layout.setVerticalGroup(
@@ -93,14 +73,9 @@ public class DashboardPaketUI extends javax.swing.JFrame {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(btnManagePaket)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 55, Short.MAX_VALUE)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(tfSearchPaket, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel1)
-                    .addComponent(btnSearchPaket))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
+                .addGap(28, 28, 28)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 175, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         pack();
@@ -112,10 +87,6 @@ public class DashboardPaketUI extends javax.swing.JFrame {
 
         this.dispose();
     }//GEN-LAST:event_btnManagePaketActionPerformed
-
-    private void btnSearchPaketActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchPaketActionPerformed
-
-    }//GEN-LAST:event_btnSearchPaketActionPerformed
 
     /**
      * @param args the command line arguments
@@ -144,12 +115,9 @@ public class DashboardPaketUI extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnManagePaket;
-    private javax.swing.JButton btnSearchPaket;
-    private javax.swing.JLabel jLabel1;
     private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JMenu jmDashboardPaket;
-    private javax.swing.JTable tblDashboardPaket;
-    private javax.swing.JTextField tfSearchPaket;
+    private javax.swing.JTable tblManagePaket;
     // End of variables declaration//GEN-END:variables
 }
