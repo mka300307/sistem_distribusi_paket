@@ -4,19 +4,98 @@
  */
 package com.mycompany.sistem_distribusi.view;
 
+import com.mycompany.sistem_distribusi.graph.Graph;
+import com.mycompany.sistem_distribusi.model.Paket;
+import com.mycompany.sistem_distribusi.services.PaketService;
+import com.mycompany.sistem_distribusi.strukturdata.SllKurir;
+import com.mycompany.sistem_distribusi.strukturdata.SllPaket;
+import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author Ray Wishnu
  */
 public class DashboardPaketUI extends javax.swing.JFrame {
+    private PaketService paketService;
+    private SllPaket daftarPaket;
+    private SllKurir daftarKurir;
+    private Graph graph;
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(DashboardPaketUI.class.getName());
 
     /**
      * Creates new form DashboardPaketUI
      */
-    public DashboardPaketUI() {
+    public DashboardPaketUI(
+            SllPaket daftarPaket,
+            SllKurir daftarKurir,
+            Graph graph) {
+
         initComponents();
+
+        this.daftarPaket = daftarPaket;
+        this.daftarKurir = daftarKurir;
+        this.graph = graph;
+                this.paketService = new PaketService(
+                this.daftarPaket,
+                this.daftarKurir
+        );
+        inisialisasiTabel();
+        tampilkanPaket();
+    }
+    
+        private DefaultTableModel modelTabel;
+
+    private void inisialisasiTabel() {
+
+        modelTabel = new DefaultTableModel(
+            new Object[][]{},
+            new String[]{
+                "No. Resi",
+                "Penerima",
+                "ID Kurir",
+                "Tujuan",
+                "Jarak (Km)",
+                "Berat (Kg)",
+                "Kategori",
+                "Harga",
+                "Status"
+            }
+        ) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+
+        tblPaket.setModel(modelTabel);
+    }
+    
+    private void tampilkanPaket() {
+
+        modelTabel.setRowCount(0);
+
+        paketService.periksaSemuaPaket();
+
+        // Mengambil seluruh paket
+        for (Paket paket : getDaftarPaket()) {
+
+            modelTabel.addRow(new Object[]{
+                paket.getIdPaket(),
+                paket.getNamaPenerima(),
+                paket.getIdKurir(),
+                paket.getTujuan().getNama(),
+                paket.getJarak(),
+                paket.getBerat(),
+                paket.getKategori(),
+                paket.getHarga(),
+                paket.getStatus()
+            });
+        }
+    }
+    
+    private java.util.ArrayList<Paket> getDaftarPaket() {
+        return daftarPaket.toArrayList();
     }
 
     /**
@@ -30,7 +109,9 @@ public class DashboardPaketUI extends javax.swing.JFrame {
 
         btnManagePaket = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
-        tblDashboardPaketUI = new javax.swing.JTable();
+
+        tblPaket = new javax.swing.JTable();
+
         jMenuBar1 = new javax.swing.JMenuBar();
         jmDashboardPaket = new javax.swing.JMenu();
 
@@ -39,7 +120,9 @@ public class DashboardPaketUI extends javax.swing.JFrame {
         btnManagePaket.setText("Manage Paket");
         btnManagePaket.addActionListener(this::btnManagePaketActionPerformed);
 
-        tblDashboardPaketUI.setModel(new javax.swing.table.DefaultTableModel(
+
+        tblPaket.setModel(new javax.swing.table.DefaultTableModel(
+
             new Object [][] {
                 {null, null, null, null, null, null, null, null, null, null},
                 {null, null, null, null, null, null, null, null, null, null},
@@ -50,7 +133,7 @@ public class DashboardPaketUI extends javax.swing.JFrame {
                 "No. Resi", "Penerima", "ID Kurir", "Tujuan", "Jarak", "Berat (Kg)", "Kategori", "Harga", "Status", "Ongkir"
             }
         ));
-        jScrollPane1.setViewportView(tblDashboardPaketUI);
+        jScrollPane1.setViewportView(tblPaket);
 
         jmDashboardPaket.setText("File");
         jMenuBar1.add(jmDashboardPaket);
@@ -82,42 +165,25 @@ public class DashboardPaketUI extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnManagePaketActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnManagePaketActionPerformed
-        ManagePaketUI managePaketUI = new ManagePaketUI();
-        managePaketUI.setVisible(true);
+        ManagePaketUI managePaket = new ManagePaketUI(
+            daftarPaket,
+            daftarKurir,
+            graph
+        );
 
+        managePaket.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_btnManagePaketActionPerformed
 
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new DashboardPaketUI().setVisible(true));
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnManagePaket;
     private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JMenu jmDashboardPaket;
-    private javax.swing.JTable tblDashboardPaketUI;
+    private javax.swing.JTable tblPaket;
     // End of variables declaration//GEN-END:variables
 }
