@@ -4,19 +4,141 @@
  */
 package com.mycompany.sistem_distribusi.view;
 
+import com.mycompany.sistem_distribusi.graph.DataGraph;
+import com.mycompany.sistem_distribusi.graph.Graph;
+import com.mycompany.sistem_distribusi.model.KategoriPengantaran;
+import com.mycompany.sistem_distribusi.model.Kurir;
+import com.mycompany.sistem_distribusi.model.Paket;
+import com.mycompany.sistem_distribusi.model.Vertex;
+import com.mycompany.sistem_distribusi.services.PaketService;
+import com.mycompany.sistem_distribusi.services.RuteService;
+import com.mycompany.sistem_distribusi.strukturdata.SllKurir;
+import com.mycompany.sistem_distribusi.strukturdata.SllPaket;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+import com.mycompany.sistem_distribusi.strukturdata.NodeKurir;
+import javax.swing.SwingUtilities;
+
 /**
  *
  * @author Ray Wishnu
  */
 public class ManagePaketUI extends javax.swing.JFrame {
     
+    private PaketService paketService;
+    private SllKurir daftarKurir;
+    private Graph graph;
+    private RuteService ruteService;
+    private SllPaket daftarPaket;
+    
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ManagePaketUI.class.getName());
 
     /**
      * Creates new form ManagePaketFrame
+     * @param daftarPaket
+     * @param daftarKurir
+     * @param graph
      */
-    public ManagePaketUI() {
+    public ManagePaketUI(
+            SllPaket daftarPaket,
+            SllKurir daftarKurir,
+            Graph graph) {
+
         initComponents();
+
+        this.daftarPaket = daftarPaket;
+        this.daftarKurir = daftarKurir;
+        this.graph = graph;
+
+        this.paketService = new PaketService(
+                this.daftarPaket,
+                this.daftarKurir
+        );
+
+        this.ruteService = new RuteService(graph, 0);
+
+        inisialisasiComboBox();
+        inisialisasiTabel();
+        tampilkanPaket();
+    }
+    
+    private void inisialisasiComboBox() {
+
+        cbLokasiTujuan.removeAllItems();
+
+        for (int i = 1; i < graph.getJumlahVertex(); i++) {
+            cbLokasiTujuan.addItem(graph.getVertex(i).toString());
+        }
+
+        cbKategori.removeAllItems();
+
+        for (KategoriPengantaran kategori :
+                KategoriPengantaran.values()) {
+            cbKategori.addItem(kategori.toString());
+        }
+
+        cbKurir.removeAllItems();
+
+        NodeKurir bantu = daftarKurir.getHead();
+
+        while (bantu != null) {
+            cbKurir.addItem(bantu.getData().getNama());
+            bantu = bantu.getBerikut();
+        }
+    }
+    
+    private DefaultTableModel modelTabel;
+
+    private void inisialisasiTabel() {
+
+        modelTabel = new DefaultTableModel(
+            new Object[][]{},
+            new String[]{
+                "No. Resi",
+                "Penerima",
+                "ID Kurir",
+                "Tujuan",
+                "Jarak (Km)",
+                "Berat (Kg)",
+                "Kategori",
+                "Harga",
+                "Status"
+            }
+        ) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+
+        tblPaket.setModel(modelTabel);
+    }
+    
+    private void tampilkanPaket() {
+
+        modelTabel.setRowCount(0);
+
+        paketService.periksaSemuaPaket();
+
+        // Mengambil seluruh paket
+        for (Paket paket : getDaftarPaket()) {
+
+            modelTabel.addRow(new Object[]{
+                paket.getIdPaket(),
+                paket.getNamaPenerima(),
+                paket.getIdKurir(),
+                paket.getTujuan().getNama(),
+                paket.getJarak(),
+                paket.getBerat(),
+                paket.getKategori(),
+                paket.getHarga(),
+                paket.getStatus()
+            });
+        }
+    }
+    
+    private java.util.ArrayList<Paket> getDaftarPaket() {
+        return daftarPaket.toArrayList();
     }
 
     /**
@@ -29,7 +151,7 @@ public class ManagePaketUI extends javax.swing.JFrame {
     private void initComponents() {
 
         jScrollPane1 = new javax.swing.JScrollPane();
-        tblManagePaket = new javax.swing.JTable();
+        tblPaket = new javax.swing.JTable();
         btnAddPaket = new javax.swing.JButton();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
@@ -47,7 +169,7 @@ public class ManagePaketUI extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        tblManagePaket.setModel(new javax.swing.table.DefaultTableModel(
+        tblPaket.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null, null, null, null, null, null},
                 {null, null, null, null, null, null, null, null, null, null},
@@ -58,9 +180,10 @@ public class ManagePaketUI extends javax.swing.JFrame {
                 "No. Resi", "Penerima", "ID Kurir", "Tujuan", "Jarak", "Berat (Kg)", "Kategori", "Harga", "Status", "Ongkir"
             }
         ));
-        jScrollPane1.setViewportView(tblManagePaket);
+        jScrollPane1.setViewportView(tblPaket);
 
         btnAddPaket.setText("Add Paket");
+        btnAddPaket.addActionListener(this::btnAddPaketActionPerformed);
 
         jLabel2.setText("Penerima :");
 
@@ -170,37 +293,181 @@ public class ManagePaketUI extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnBackManagePaketActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackManagePaketActionPerformed
-        // TODO add your handling code here:
-        DashboardPaketUI dashboardPaket = new DashboardPaketUI();
-        dashboardPaket.setVisible(true);
-        
-        this.dispose();;
+        DashboardPaketUI dashboard = new DashboardPaketUI(
+            daftarPaket,
+            daftarKurir,
+            graph
+        );
+
+        dashboard.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_btnBackManagePaketActionPerformed
+
+    private void btnAddPaketActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddPaketActionPerformed
+        try {
+            String penerima = tfPenerima.getText().trim();
+            String inputBerat = tfBeratPaket.getText().trim();
+
+            // Validasi nama penerima
+            if (penerima.isEmpty()) {
+                JOptionPane.showMessageDialog(
+                    this,
+                    "Nama penerima harus diisi!"
+                );
+                tfPenerima.requestFocus();
+                return;
+            }
+
+            // Validasi berat paket
+            if (inputBerat.isEmpty()) {
+                JOptionPane.showMessageDialog(
+                    this,
+                    "Berat paket harus diisi!"
+                );
+                tfBeratPaket.requestFocus();
+                return;
+            }
+
+            double berat = Double.parseDouble(inputBerat);
+
+            if (berat <= 0) {
+                JOptionPane.showMessageDialog(
+                    this,
+                    "Berat paket harus lebih dari 0!"
+                );
+                tfBeratPaket.requestFocus();
+                return;
+            }
+
+            // Validasi lokasi tujuan
+            if (cbLokasiTujuan.getSelectedItem() == null
+                    || cbLokasiTujuan.getSelectedItem().toString().trim().isEmpty()) {
+                JOptionPane.showMessageDialog(
+                    this,
+                    "Lokasi tujuan harus dipilih!"
+                );
+                cbLokasiTujuan.requestFocus();
+                return;
+            }
+
+            // Validasi kategori
+            if (cbKategori.getSelectedItem() == null
+                    || cbKategori.getSelectedItem().toString().trim().isEmpty()) {
+                JOptionPane.showMessageDialog(
+                    this,
+                    "Kategori pengantaran harus dipilih!"
+                );
+                cbKategori.requestFocus();
+                return;
+            }
+
+            // Validasi kurir
+            if (cbKurir.getSelectedItem() == null
+                    || cbKurir.getSelectedItem().toString().trim().isEmpty()) {
+                JOptionPane.showMessageDialog(
+                    this,
+                    "Kurir harus dipilih!"
+                );
+                cbKurir.requestFocus();
+                return;
+            }
+
+            // Ambil data berdasarkan pilihan ComboBox
+            String namaTujuan = cbLokasiTujuan.getSelectedItem().toString();
+            Vertex tujuan = null;
+
+            for (int i = 1; i < graph.getJumlahVertex(); i++) {
+                if (graph.getVertex(i).getNama().equals(namaTujuan)) {
+                    tujuan = graph.getVertex(i);
+                    break;
+                }
+            }
+
+            String namaKategori = cbKategori.getSelectedItem().toString();
+            KategoriPengantaran kategori =
+                    KategoriPengantaran.valueOf(namaKategori);
+
+            String namaKurir = cbKurir.getSelectedItem().toString();
+            Kurir kurir = null;
+
+            NodeKurir bantu = daftarKurir.getHead();
+
+            while (bantu != null) {
+                if (bantu.getData().getNama().equals(namaKurir)) {
+                    kurir = bantu.getData();
+                    break;
+                }
+                bantu = bantu.getBerikut();
+            }
+
+            if (tujuan == null || kategori == null || kurir == null) {
+                JOptionPane.showMessageDialog(
+                    this,
+                    "Data lokasi, kategori, atau kurir tidak valid!"
+                );
+                return;
+            }
+
+            // Menghitung jarak menggunakan Dijkstra
+            double jarak = ruteService.hitungJarak(tujuan);
+
+            if (Double.isInfinite(jarak) || jarak <= 0) {
+                JOptionPane.showMessageDialog(
+                    this,
+                    "Rute menuju lokasi tidak ditemukan!"
+                );
+                return;
+            }
+
+            // Membuat paket melalui service
+            Paket paket = paketService.buatPaket(
+                penerima,
+                jarak,
+                berat,
+                tujuan,
+                kategori,
+                kurir.getIdKurir()
+            );
+
+            if (paket == null) {
+                JOptionPane.showMessageDialog(
+                    this,
+                    "Gagal membuat paket!"
+                );
+                return;
+            }
+
+            JOptionPane.showMessageDialog(
+                this,
+                "Paket berhasil ditambahkan!\n"
+                + "No. Resi: " + paket.getIdPaket()
+                + "\nJarak: " + jarak + " km"
+                + "\nHarga: Rp" + paket.getHarga()
+            );
+
+            tampilkanPaket();
+
+            // Bersihkan input
+            tfPenerima.setText("");
+            tfBeratPaket.setText("");
+
+            cbLokasiTujuan.setSelectedIndex(-1);
+            cbKategori.setSelectedIndex(-1);
+            cbKurir.setSelectedIndex(-1);
+
+        } catch (NumberFormatException e) {
+
+            JOptionPane.showMessageDialog(
+                this,
+                "Berat paket harus berupa angka yang valid!"
+            );
+
+        }
+    }//GEN-LAST:event_btnAddPaketActionPerformed
 
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new ManagePaketUI().setVisible(true));
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAddPaket;
@@ -216,7 +483,7 @@ public class ManagePaketUI extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable tblManagePaket;
+    private javax.swing.JTable tblPaket;
     private javax.swing.JTextField tfBeratPaket;
     private javax.swing.JTextField tfPenerima;
     // End of variables declaration//GEN-END:variables

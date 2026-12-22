@@ -87,4 +87,17 @@ public class SllKurir {
     public NodeKurir getHead() {
         return head;
     }
+    
+    public java.util.ArrayList<Kurir> toArrayList() {
+        java.util.ArrayList<Kurir> hasil = new java.util.ArrayList<>();
+
+        NodeKurir bantu = head;
+
+        while (bantu != null) {
+            hasil.add(bantu.getData());
+            bantu = bantu.getBerikut();
+        }
+
+        return hasil;
+    }
 }

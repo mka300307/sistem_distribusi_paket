@@ -85,4 +85,9 @@ public class Kurir {
     public SllPaket getDaftarPaket() {
         return daftarPaket;
     }
+    
+    @Override
+    public String toString() {
+        return idKurir + " - " + nama;
+    }
 }
