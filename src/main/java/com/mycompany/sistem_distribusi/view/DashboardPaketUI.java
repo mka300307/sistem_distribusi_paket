@@ -109,7 +109,9 @@ public class DashboardPaketUI extends javax.swing.JFrame {
 
         btnManagePaket = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
+
         tblPaket = new javax.swing.JTable();
+
         jMenuBar1 = new javax.swing.JMenuBar();
         jmDashboardPaket = new javax.swing.JMenu();
 
@@ -118,7 +120,9 @@ public class DashboardPaketUI extends javax.swing.JFrame {
         btnManagePaket.setText("Manage Paket");
         btnManagePaket.addActionListener(this::btnManagePaketActionPerformed);
 
+
         tblPaket.setModel(new javax.swing.table.DefaultTableModel(
+
             new Object [][] {
                 {null, null, null, null, null, null, null, null, null, null},
                 {null, null, null, null, null, null, null, null, null, null},
