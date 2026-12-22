@@ -1,106 +1,143 @@
 package com.mycompany.sistem_distribusi.model;
-import java.io.Serializable;
+import com.mycompany.sistem_distribusi.model.enums.StatusPaket;
 import java.time.LocalDateTime;
 
-import com.mycompany.sistem_distribusi.model.enums.StatusPaket;
 
 
+public class Paket {
 
-public class Paket implements Serializable {
-    private static final long serialVersionUID = 1L;
-    private String nomorResi;
-    private Penerima penerima;
-    private Vertex vertexTujuan;
+    private static int nomorUrut = 1;
 
+    private final String idPaket;
+    private final String namaPenerima;
+    private String idKurir;
+
+    private double jarak;
     private double berat;
-    private double jarakPengiriman;
-    private double ongkir;
+    private Vertex tujuan;
+
+    private KategoriPengantaran kategori;
+    private long harga;
 
     private StatusPaket status;
-    private Kurir kurir;
-    private Penugasan penugasan;
 
-    private LocalDateTime waktuKeberangkatan;
-    private LocalDateTime estimasiWaktuTiba;
+    private LocalDateTime waktuMulai;
+    private LocalDateTime estimasiTiba;
 
-    public Paket(String nomorResi, Penerima penerima,
-                 Vertex vertexTujuan, double berat) {
-        this.nomorResi = nomorResi;
-        this.penerima = penerima;
-        this.vertexTujuan = vertexTujuan;
+    public Paket(String namaPenerima, double jarak,
+            double berat, Vertex tujuan,
+            KategoriPengantaran kategori) {
+
+        this.idPaket = String.format("PKT%03d", nomorUrut++);
+        this.namaPenerima = namaPenerima;
+        this.jarak = jarak;
         this.berat = berat;
+        this.tujuan = tujuan;
+        this.kategori = kategori;
+
+        this.harga = kategori.hitungHarga(jarak);
         this.status = StatusPaket.DIPROSES;
     }
 
-    public String getNomorResi() {
-        return nomorResi;
+    public void tugaskanKeKurir(String idKurir) {
+        this.idKurir = idKurir;
     }
 
-    public Penerima getPenerima() {
-        return penerima;
+    public boolean terima() {
+        if (status != StatusPaket.DIPROSES || idKurir == null) {
+            return false;
+        }
+
+        waktuMulai = LocalDateTime.now();
+
+        long menit = Math.round(
+                (jarak / kategori.getKecepatan()) * 60);
+
+        estimasiTiba = waktuMulai.plusMinutes(menit);
+        status = StatusPaket.DIANTAR;
+
+        return true;
     }
 
-    public Vertex getVertexTujuan() {
-        return vertexTujuan;
+    public void periksaStatusOtomatis() {
+        if (status == StatusPaket.DIANTAR
+                && estimasiTiba != null
+                && !LocalDateTime.now().isBefore(estimasiTiba)) {
+            status = StatusPaket.DITERIMA;
+        }
+    }
+
+    public String getIdPaket() {
+        return idPaket;
+    }
+
+    public String getNamaPenerima() {
+        return namaPenerima;
+    }
+
+    public String getIdKurir() {
+        return idKurir;
+    }
+
+    public double getJarak() {
+        return jarak;
     }
 
     public double getBerat() {
         return berat;
     }
 
-    public double getJarakPengiriman() {
-        return jarakPengiriman;
+    public Vertex getTujuan() {
+        return tujuan;
     }
 
-    public double getOngkir() {
-        return ongkir;
+    public void lepasDariKurir() {
+        this.idKurir = null;
+    }
+
+    public KategoriPengantaran getKategori() {
+        return kategori;
+    }
+
+    public long getHarga() {
+        return harga;
     }
 
     public StatusPaket getStatus() {
+        periksaStatusOtomatis();
         return status;
     }
 
-    public Kurir getKurir() {
-        return kurir;
+    public LocalDateTime getWaktuMulai() {
+        return waktuMulai;
     }
 
-    public Penugasan getPenugasan() {
-        return penugasan;
+    public LocalDateTime getEstimasiTiba() {
+        return estimasiTiba;
     }
 
-    public LocalDateTime getWaktuKeberangkatan() {
-        return waktuKeberangkatan;
+    @Override
+    public String toString() {
+        return "ID Paket       : " + idPaket
+                + "\nPenerima       : " + namaPenerima
+                + "\nID Kurir       : " + idKurir
+                + "\nTujuan         : " + tujuan.getNama()
+                + "\nJarak          : " + jarak + " km"
+                + "\nBerat          : " + berat + " kg"
+                + "\nKategori       : " + kategori
+                + "\nHarga          : Rp" + harga
+                + "\nStatus         : " + getStatus()
+                + "\nWaktu Mulai    : " + formatWaktu(waktuMulai)
+                + "\nEstimasi Tiba  : " + formatWaktu(estimasiTiba);
     }
 
-    public LocalDateTime getEstimasiWaktuTiba() {
-        return estimasiWaktuTiba;
-    }
+    private String formatWaktu(LocalDateTime waktu) {
+        if (waktu == null) {
+            return "-";
+        }
 
-    public void setStatus(StatusPaket status) {
-        this.status = status;
-    }
-
-    public void setKurir(Kurir kurir) {
-        this.kurir = kurir;
-    }
-
-    public void setPenugasan(Penugasan penugasan) {
-        this.penugasan = penugasan;
-    }
-
-    public void setJarakPengiriman(double jarak) {
-        this.jarakPengiriman = jarak;
-    }
-
-    public void setOngkir(double ongkir) {
-        this.ongkir = ongkir;
-    }
-
-    public void setWaktuKeberangkatan(LocalDateTime waktu) {
-        this.waktuKeberangkatan = waktu;
-    }
-
-    public void setEstimasiWaktuTiba(LocalDateTime waktu) {
-        this.estimasiWaktuTiba = waktu;
+        return waktu.format(
+                java.time.format.DateTimeFormatter.ofPattern(
+                        "dd-MM-yyyy HH:mm:ss"));
     }
 }
