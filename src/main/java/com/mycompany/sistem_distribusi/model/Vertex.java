@@ -3,27 +3,25 @@ package com.mycompany.sistem_distribusi.model;
 import java.io.Serializable;
 
 
-public class Vertex implements Serializable {
-    private static final long serialVersionUID = 1L;
-    private String idVertex;
-    private String namaLokasi;
-    private String wilayah;
+public class Vertex {
+    private int id;
+    private String nama;
 
-    public Vertex(String idVertex, String namaLokasi, String wilayah) {
-        this.idVertex = idVertex;
-        this.namaLokasi = namaLokasi;
-        this.wilayah = wilayah;
+    public Vertex(int id, String nama) {
+        this.id = id;
+        this.nama = nama;
     }
 
-    public String getIdVertex() {
-        return idVertex;
+    public int getId() {
+        return id;
     }
 
-    public String getNamaLokasi() {
-        return namaLokasi;
+    public String getNama() {
+        return nama;
     }
 
-    public String getWilayah() {
-        return wilayah;
+    @Override
+    public String toString() {
+        return nama;
     }
 }

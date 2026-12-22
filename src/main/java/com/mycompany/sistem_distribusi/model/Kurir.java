@@ -1,27 +1,69 @@
 package com.mycompany.sistem_distribusi.model;
 
-import java.io.Serializable;
-import java.util.LinkedList;
-
-import com.mycompany.sistem_distribusi.model.enums.KategoriKurir;
 import com.mycompany.sistem_distribusi.model.enums.StatusKurir;
+import com.mycompany.sistem_distribusi.model.enums.StatusPaket;
+import com.mycompany.sistem_distribusi.strukturdata.NodePaket;
+import com.mycompany.sistem_distribusi.strukturdata.SllPaket;
 
-public class Kurir implements Serializable {
-    private static final long serialVersionUID = 1L;
-    private String idKurir;
+
+public class Kurir {
+
+    private static int nomorUrut = 1;
+
+    private final String idKurir;
     private String nama;
-    private KategoriKurir kategori;
-    private StatusKurir statusKetersediaan;
+    private String username;
+    private String password;
+    private StatusKurir status;
+    private SllPaket daftarPaket;
 
-    private LinkedList<Paket> daftarPaket;
-
-    public Kurir(String idKurir, String nama, String wilayah,
-            KategoriKurir kategori) {
-        this.idKurir = idKurir;
+    public Kurir(String nama, String username, String password) {
+        this.idKurir = String.format("KRR%03d", nomorUrut++);
         this.nama = nama;
-        this.kategori = kategori;
-        this.statusKetersediaan = StatusKurir.TERSEDIA;
-        this.daftarPaket = new LinkedList<>();
+        this.username = username;
+        this.password = password;
+        this.status = StatusKurir.TERSEDIA;
+        this.daftarPaket = new SllPaket();
+    }
+
+    public boolean login(String username, String password) {
+        return this.username.equals(username)
+                && this.password.equals(password);
+    }
+
+    public boolean terimaPaket(Paket paket) {
+        if (paket == null
+                || !idKurir.equals(paket.getIdKurir())
+                || paket.getStatus() != StatusPaket.DIPROSES) {
+            return false;
+        }
+
+        boolean berhasil = paket.terima();
+
+        if (berhasil) {
+            status = StatusKurir.MENGANTAR;
+        }
+
+        return berhasil;
+    }
+
+    public void perbaruiStatusPengiriman() {
+        boolean masihMengantar = false;
+
+        NodePaket bantu = daftarPaket.getHead();
+
+        while (bantu != null) {
+            if (bantu.getData().getStatus() == StatusPaket.DIANTAR) {
+                masihMengantar = true;
+                break;
+            }
+
+            bantu = bantu.getBerikut();
+        }
+
+        status = masihMengantar
+                ? StatusKurir.MENGANTAR
+                : StatusKurir.TERSEDIA;
     }
 
     public String getIdKurir() {
@@ -32,20 +74,15 @@ public class Kurir implements Serializable {
         return nama;
     }
 
-
-    public KategoriKurir getKategori() {
-        return kategori;
+    public String getUsername() {
+        return username;
     }
 
-    public StatusKurir getStatusKetersediaan() {
-        return statusKetersediaan;
+    public StatusKurir getStatus() {
+        return status;
     }
 
-    public LinkedList<Paket> getDaftarPaket() {
-        return new LinkedList<>(daftarPaket);
-    }
-
-    public void setStatusKetersediaan(StatusKurir status) {
-        this.statusKetersediaan = status;
+    public SllPaket getDaftarPaket() {
+        return daftarPaket;
     }
 }
