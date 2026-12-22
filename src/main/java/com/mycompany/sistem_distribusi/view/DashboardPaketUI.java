@@ -30,7 +30,7 @@ public class DashboardPaketUI extends javax.swing.JFrame {
 
         btnManagePaket = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
-        tblManagePaket = new javax.swing.JTable();
+        tblDashboardPaketUI = new javax.swing.JTable();
         jMenuBar1 = new javax.swing.JMenuBar();
         jmDashboardPaket = new javax.swing.JMenu();
 
@@ -39,7 +39,7 @@ public class DashboardPaketUI extends javax.swing.JFrame {
         btnManagePaket.setText("Manage Paket");
         btnManagePaket.addActionListener(this::btnManagePaketActionPerformed);
 
-        tblManagePaket.setModel(new javax.swing.table.DefaultTableModel(
+        tblDashboardPaketUI.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null, null, null, null, null, null},
                 {null, null, null, null, null, null, null, null, null, null},
@@ -50,7 +50,7 @@ public class DashboardPaketUI extends javax.swing.JFrame {
                 "No. Resi", "Penerima", "ID Kurir", "Tujuan", "Jarak", "Berat (Kg)", "Kategori", "Harga", "Status", "Ongkir"
             }
         ));
-        jScrollPane1.setViewportView(tblManagePaket);
+        jScrollPane1.setViewportView(tblDashboardPaketUI);
 
         jmDashboardPaket.setText("File");
         jMenuBar1.add(jmDashboardPaket);
@@ -118,6 +118,6 @@ public class DashboardPaketUI extends javax.swing.JFrame {
     private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JMenu jmDashboardPaket;
-    private javax.swing.JTable tblManagePaket;
+    private javax.swing.JTable tblDashboardPaketUI;
     // End of variables declaration//GEN-END:variables
 }
