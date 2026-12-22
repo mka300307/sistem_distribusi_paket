@@ -28,9 +28,9 @@ public class ManageKurir extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        pnlKon = new javax.swing.JPanel();
         pnlEditKurir = new javax.swing.JPanel();
-        lblEditKurir = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jTable1 = new javax.swing.JTable();
         lblNama = new javax.swing.JLabel();
         tfNama = new javax.swing.JTextField();
         lblTelp = new javax.swing.JLabel();
@@ -39,25 +39,28 @@ public class ManageKurir extends javax.swing.JFrame {
         tfAlamat = new javax.swing.JTextField();
         lblKategori = new javax.swing.JLabel();
         cbKategori = new javax.swing.JComboBox<>();
-        pnlDaftarKurir = new javax.swing.JPanel();
-        jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
-        pnlDetailKurir = new javax.swing.JPanel();
-        pnlStatistikKurir = new javax.swing.JPanel();
-        jMenuBar1 = new javax.swing.JMenuBar();
-        jMenu1 = new javax.swing.JMenu();
-        jMenu2 = new javax.swing.JMenu();
-        jMenu3 = new javax.swing.JMenu();
-        jMenu4 = new javax.swing.JMenu();
+        lblEditKurir = new javax.swing.JLabel();
+        jButton1 = new javax.swing.JButton();
+        jButton2 = new javax.swing.JButton();
+        jButton3 = new javax.swing.JButton();
+        jButton4 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Manage Kurir");
-        setPreferredSize(new java.awt.Dimension(1200, 750));
+        setPreferredSize(new java.awt.Dimension(1000, 750));
 
-        pnlKon.setLayout(new java.awt.CardLayout());
-
-        lblEditKurir.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
-        lblEditKurir.setText("Edit Kurir");
+        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null}
+            },
+            new String [] {
+                "No", "Nama Kurir", "Kategori", "No Telpon", "Status"
+            }
+        ));
+        jScrollPane1.setViewportView(jTable1);
 
         lblNama.setText("Nama : ");
 
@@ -75,16 +78,34 @@ public class ManageKurir extends javax.swing.JFrame {
 
         cbKategori.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Reguler", "Cargo", "Banter" }));
 
+        lblEditKurir.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
+        lblEditKurir.setText("Manage Kurir");
+
+        jButton1.setText("Back ");
+
+        jButton2.setText("Add Kurir");
+        jButton2.addActionListener(this::jButton2ActionPerformed);
+
+        jButton3.setText("Update Kurir");
+
+        jButton4.setText("Delete Kurir");
+
         javax.swing.GroupLayout pnlEditKurirLayout = new javax.swing.GroupLayout(pnlEditKurir);
         pnlEditKurir.setLayout(pnlEditKurirLayout);
         pnlEditKurirLayout.setHorizontalGroup(
             pnlEditKurirLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlEditKurirLayout.createSequentialGroup()
-                .addContainerGap(395, Short.MAX_VALUE)
-                .addComponent(lblEditKurir)
-                .addGap(389, 389, 389))
+                .addContainerGap()
+                .addComponent(jButton1)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(lblEditKurir, javax.swing.GroupLayout.PREFERRED_SIZE, 238, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(261, 261, 261))
             .addGroup(pnlEditKurirLayout.createSequentialGroup()
-                .addGap(97, 97, 97)
+                .addContainerGap()
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 762, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(pnlEditKurirLayout.createSequentialGroup()
+                .addGap(75, 75, 75)
                 .addGroup(pnlEditKurirLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlEditKurirLayout.createSequentialGroup()
                         .addGroup(pnlEditKurirLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -92,8 +113,8 @@ public class ManageKurir extends javax.swing.JFrame {
                             .addComponent(lblKategori, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addGroup(pnlEditKurirLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(cbKategori, 0, 262, Short.MAX_VALUE)
-                            .addComponent(tfNama)))
+                            .addComponent(cbKategori, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(tfNama, javax.swing.GroupLayout.PREFERRED_SIZE, 262, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlEditKurirLayout.createSequentialGroup()
                         .addGroup(pnlEditKurirLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlEditKurirLayout.createSequentialGroup()
@@ -103,138 +124,73 @@ public class ManageKurir extends javax.swing.JFrame {
                                 .addComponent(lblAlamat)
                                 .addGap(35, 35, 35)))
                         .addGroup(pnlEditKurirLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(tfTelp, javax.swing.GroupLayout.DEFAULT_SIZE, 262, Short.MAX_VALUE)
-                            .addComponent(tfAlamat))))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addComponent(tfTelp)
+                            .addComponent(tfAlamat, javax.swing.GroupLayout.PREFERRED_SIZE, 262, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(pnlEditKurirLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jButton3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jButton2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jButton4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(78, 78, 78))
         );
         pnlEditKurirLayout.setVerticalGroup(
             pnlEditKurirLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlEditKurirLayout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(lblEditKurir)
-                .addGap(23, 23, 23)
+                .addGroup(pnlEditKurirLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblEditKurir)
+                    .addGroup(pnlEditKurirLayout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(jButton1)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 62, Short.MAX_VALUE)
                 .addGroup(pnlEditKurirLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblNama)
-                    .addComponent(tfNama, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(26, 26, 26)
-                .addGroup(pnlEditKurirLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblKategori)
-                    .addComponent(cbKategori, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(38, 38, 38)
-                .addGroup(pnlEditKurirLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(tfTelp, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblTelp))
-                .addGap(42, 42, 42)
+                    .addComponent(tfNama, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jButton2))
+                .addGroup(pnlEditKurirLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnlEditKurirLayout.createSequentialGroup()
+                        .addGap(25, 25, 25)
+                        .addGroup(pnlEditKurirLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(lblKategori)
+                            .addComponent(cbKategori, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(pnlEditKurirLayout.createSequentialGroup()
+                        .addGap(34, 34, 34)
+                        .addComponent(jButton3)))
+                .addGroup(pnlEditKurirLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnlEditKurirLayout.createSequentialGroup()
+                        .addGap(28, 28, 28)
+                        .addGroup(pnlEditKurirLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(tfTelp, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblTelp)))
+                    .addGroup(pnlEditKurirLayout.createSequentialGroup()
+                        .addGap(37, 37, 37)
+                        .addComponent(jButton4)))
+                .addGap(32, 32, 32)
                 .addGroup(pnlEditKurirLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblAlamat)
                     .addComponent(tfAlamat, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(243, Short.MAX_VALUE))
+                .addGap(50, 50, 50)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 192, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(78, 78, 78))
         );
-
-        pnlKon.add(pnlEditKurir, "card3");
-
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null}
-            },
-            new String [] {
-                "No", "Nama Kurir", "Kategori", "No Telpon", "Status"
-            }
-        ));
-        jScrollPane1.setViewportView(jTable1);
-
-        javax.swing.GroupLayout pnlDaftarKurirLayout = new javax.swing.GroupLayout(pnlDaftarKurir);
-        pnlDaftarKurir.setLayout(pnlDaftarKurirLayout);
-        pnlDaftarKurirLayout.setHorizontalGroup(
-            pnlDaftarKurirLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlDaftarKurirLayout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(486, Short.MAX_VALUE))
-        );
-        pnlDaftarKurirLayout.setVerticalGroup(
-            pnlDaftarKurirLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlDaftarKurirLayout.createSequentialGroup()
-                .addGap(171, 171, 171)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 337, Short.MAX_VALUE)
-                .addContainerGap())
-        );
-
-        pnlKon.add(pnlDaftarKurir, "card2");
-
-        javax.swing.GroupLayout pnlDetailKurirLayout = new javax.swing.GroupLayout(pnlDetailKurir);
-        pnlDetailKurir.setLayout(pnlDetailKurirLayout);
-        pnlDetailKurirLayout.setHorizontalGroup(
-            pnlDetailKurirLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 944, Short.MAX_VALUE)
-        );
-        pnlDetailKurirLayout.setVerticalGroup(
-            pnlDetailKurirLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 514, Short.MAX_VALUE)
-        );
-
-        pnlKon.add(pnlDetailKurir, "card4");
-
-        javax.swing.GroupLayout pnlStatistikKurirLayout = new javax.swing.GroupLayout(pnlStatistikKurir);
-        pnlStatistikKurir.setLayout(pnlStatistikKurirLayout);
-        pnlStatistikKurirLayout.setHorizontalGroup(
-            pnlStatistikKurirLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 944, Short.MAX_VALUE)
-        );
-        pnlStatistikKurirLayout.setVerticalGroup(
-            pnlStatistikKurirLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 514, Short.MAX_VALUE)
-        );
-
-        pnlKon.add(pnlStatistikKurir, "card5");
-
-        jMenu1.setText("Edit Kurir");
-        jMenu1.addActionListener(this::jMenu1ActionPerformed);
-        jMenuBar1.add(jMenu1);
-
-        jMenu2.setText("Daftar Kurir");
-        jMenuBar1.add(jMenu2);
-
-        jMenu3.setText("Detail Kurir");
-        jMenu3.addActionListener(this::jMenu3ActionPerformed);
-        jMenuBar1.add(jMenu3);
-
-        jMenu4.setText("Statistik Kurir");
-        jMenu4.addActionListener(this::jMenu4ActionPerformed);
-        jMenuBar1.add(jMenu4);
-
-        setJMenuBar(jMenuBar1);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(pnlKon, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addComponent(pnlEditKurir, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(pnlKon, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addComponent(pnlEditKurir, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-
-    private void jMenu1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenu1ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jMenu1ActionPerformed
-
-    private void jMenu3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenu3ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jMenu3ActionPerformed
-
-    private void jMenu4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenu4ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jMenu4ActionPerformed
 
     private void tfNamaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tfNamaActionPerformed
         // TODO add your handling code here:
@@ -247,6 +203,10 @@ public class ManageKurir extends javax.swing.JFrame {
     private void tfAlamatActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tfAlamatActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_tfAlamatActionPerformed
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton2ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -275,11 +235,10 @@ public class ManageKurir extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JComboBox<String> cbKategori;
-    private javax.swing.JMenu jMenu1;
-    private javax.swing.JMenu jMenu2;
-    private javax.swing.JMenu jMenu3;
-    private javax.swing.JMenu jMenu4;
-    private javax.swing.JMenuBar jMenuBar1;
+    private javax.swing.JButton jButton1;
+    private javax.swing.JButton jButton2;
+    private javax.swing.JButton jButton3;
+    private javax.swing.JButton jButton4;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable jTable1;
     private javax.swing.JLabel lblAlamat;
@@ -287,11 +246,7 @@ public class ManageKurir extends javax.swing.JFrame {
     private javax.swing.JLabel lblKategori;
     private javax.swing.JLabel lblNama;
     private javax.swing.JLabel lblTelp;
-    private javax.swing.JPanel pnlDaftarKurir;
-    private javax.swing.JPanel pnlDetailKurir;
     private javax.swing.JPanel pnlEditKurir;
-    private javax.swing.JPanel pnlKon;
-    private javax.swing.JPanel pnlStatistikKurir;
     private javax.swing.JTextField tfAlamat;
     private javax.swing.JTextField tfNama;
     private javax.swing.JTextField tfTelp;
