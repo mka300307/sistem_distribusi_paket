@@ -45,6 +45,8 @@ public class ManagePaketUI extends javax.swing.JFrame {
             Graph graph) {
 
         initComponents();
+        setLocationRelativeTo(null);
+
 
         this.daftarPaket = daftarPaket;
         this.daftarKurir = daftarKurir;
@@ -300,6 +302,7 @@ public class ManagePaketUI extends javax.swing.JFrame {
         );
 
         dashboard.setVisible(true);
+        
         this.dispose();
     }//GEN-LAST:event_btnBackManagePaketActionPerformed
 

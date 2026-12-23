@@ -40,6 +40,7 @@ public class DashboardPaketUI extends javax.swing.JFrame {
                 this.daftarPaket,
                 this.daftarKurir
         );
+        setLocationRelativeTo(null);
         inisialisasiTabel();
         tampilkanPaket();
     }
@@ -109,20 +110,18 @@ public class DashboardPaketUI extends javax.swing.JFrame {
 
         btnManagePaket = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
-
         tblPaket = new javax.swing.JTable();
-
         jMenuBar1 = new javax.swing.JMenuBar();
-        jmDashboardPaket = new javax.swing.JMenu();
+        jMenu1 = new javax.swing.JMenu();
+        jMenuItem1 = new javax.swing.JMenuItem();
+        jMenuItem2 = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         btnManagePaket.setText("Manage Paket");
         btnManagePaket.addActionListener(this::btnManagePaketActionPerformed);
 
-
         tblPaket.setModel(new javax.swing.table.DefaultTableModel(
-
             new Object [][] {
                 {null, null, null, null, null, null, null, null, null, null},
                 {null, null, null, null, null, null, null, null, null, null},
@@ -135,8 +134,17 @@ public class DashboardPaketUI extends javax.swing.JFrame {
         ));
         jScrollPane1.setViewportView(tblPaket);
 
-        jmDashboardPaket.setText("File");
-        jMenuBar1.add(jmDashboardPaket);
+        jMenu1.setText("File");
+
+        jMenuItem1.setText("Dashboard Paket");
+        jMenuItem1.addActionListener(this::jMenuItem1ActionPerformed);
+        jMenu1.add(jMenuItem1);
+
+        jMenuItem2.setText("Dashboard Kurir");
+        jMenuItem2.addActionListener(this::jMenuItem2ActionPerformed);
+        jMenu1.add(jMenuItem2);
+
+        jMenuBar1.add(jMenu1);
 
         setJMenuBar(jMenuBar1);
 
@@ -175,15 +183,33 @@ public class DashboardPaketUI extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_btnManagePaketActionPerformed
 
+    private void jMenuItem1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jMenuItem1ActionPerformed
+
+    private void jMenuItem2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem2ActionPerformed
+        DashboardKurir dashboard = new DashboardKurir(
+            daftarKurir,
+            daftarPaket,
+            graph
+        );
+
+        dashboard.setLocationRelativeTo(null);
+        dashboard.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_jMenuItem2ActionPerformed
+
     /**
      * @param args the command line arguments
      */
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnManagePaket;
+    private javax.swing.JMenu jMenu1;
     private javax.swing.JMenuBar jMenuBar1;
+    private javax.swing.JMenuItem jMenuItem1;
+    private javax.swing.JMenuItem jMenuItem2;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JMenu jmDashboardPaket;
     private javax.swing.JTable tblPaket;
     // End of variables declaration//GEN-END:variables
 }

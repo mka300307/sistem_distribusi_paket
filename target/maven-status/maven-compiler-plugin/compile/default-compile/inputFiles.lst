@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 C:\Users\attau\OneDrive\Desktop\Telkom University\semester 3\Strukdat\Tubes\sistem_distribusi_paket\src\main\java\com\mycompany\sistem_distribusi\graph\DataGraph.java
 C:\Users\attau\OneDrive\Desktop\Telkom University\semester 3\Strukdat\Tubes\sistem_distribusi_paket\src\main\java\com\mycompany\sistem_distribusi\graph\Edge.java
 C:\Users\attau\OneDrive\Desktop\Telkom University\semester 3\Strukdat\Tubes\sistem_distribusi_paket\src\main\java\com\mycompany\sistem_distribusi\graph\Entri.java
@@ -21,23 +20,9 @@ C:\Users\attau\OneDrive\Desktop\Telkom University\semester 3\Strukdat\Tubes\sist
 C:\Users\attau\OneDrive\Desktop\Telkom University\semester 3\Strukdat\Tubes\sistem_distribusi_paket\src\main\java\com\mycompany\sistem_distribusi\strukturdata\NodePaket.java
 C:\Users\attau\OneDrive\Desktop\Telkom University\semester 3\Strukdat\Tubes\sistem_distribusi_paket\src\main\java\com\mycompany\sistem_distribusi\strukturdata\SllKurir.java
 C:\Users\attau\OneDrive\Desktop\Telkom University\semester 3\Strukdat\Tubes\sistem_distribusi_paket\src\main\java\com\mycompany\sistem_distribusi\strukturdata\SllPaket.java
+C:\Users\attau\OneDrive\Desktop\Telkom University\semester 3\Strukdat\Tubes\sistem_distribusi_paket\src\main\java\com\mycompany\sistem_distribusi\view\CekResiUI.java
+C:\Users\attau\OneDrive\Desktop\Telkom University\semester 3\Strukdat\Tubes\sistem_distribusi_paket\src\main\java\com\mycompany\sistem_distribusi\view\DashboardKurir.java
 C:\Users\attau\OneDrive\Desktop\Telkom University\semester 3\Strukdat\Tubes\sistem_distribusi_paket\src\main\java\com\mycompany\sistem_distribusi\view\DashboardPaketUI.java
 C:\Users\attau\OneDrive\Desktop\Telkom University\semester 3\Strukdat\Tubes\sistem_distribusi_paket\src\main\java\com\mycompany\sistem_distribusi\view\Login.java
+C:\Users\attau\OneDrive\Desktop\Telkom University\semester 3\Strukdat\Tubes\sistem_distribusi_paket\src\main\java\com\mycompany\sistem_distribusi\view\ManageKurir.java
 C:\Users\attau\OneDrive\Desktop\Telkom University\semester 3\Strukdat\Tubes\sistem_distribusi_paket\src\main\java\com\mycompany\sistem_distribusi\view\ManagePaketUI.java
-=======
-C:\Smt3\SD\Tubes\sistem_distribusi_paket\src\main\java\com\mycompany\sistem_distribusi\model\Edge.java
-C:\Smt3\SD\Tubes\sistem_distribusi_paket\src\main\java\com\mycompany\sistem_distribusi\model\enums\KategoriKurir.java
-C:\Smt3\SD\Tubes\sistem_distribusi_paket\src\main\java\com\mycompany\sistem_distribusi\model\enums\StatusKurir.java
-C:\Smt3\SD\Tubes\sistem_distribusi_paket\src\main\java\com\mycompany\sistem_distribusi\model\enums\StatusPaket.java
-C:\Smt3\SD\Tubes\sistem_distribusi_paket\src\main\java\com\mycompany\sistem_distribusi\model\enums\StatusPenugasan.java
-C:\Smt3\SD\Tubes\sistem_distribusi_paket\src\main\java\com\mycompany\sistem_distribusi\model\Kurir.java
-C:\Smt3\SD\Tubes\sistem_distribusi_paket\src\main\java\com\mycompany\sistem_distribusi\model\Paket.java
-C:\Smt3\SD\Tubes\sistem_distribusi_paket\src\main\java\com\mycompany\sistem_distribusi\model\Penerima.java
-C:\Smt3\SD\Tubes\sistem_distribusi_paket\src\main\java\com\mycompany\sistem_distribusi\model\Penilaian.java
-C:\Smt3\SD\Tubes\sistem_distribusi_paket\src\main\java\com\mycompany\sistem_distribusi\model\Penugasan.java
-C:\Smt3\SD\Tubes\sistem_distribusi_paket\src\main\java\com\mycompany\sistem_distribusi\model\RiwayatStatus.java
-C:\Smt3\SD\Tubes\sistem_distribusi_paket\src\main\java\com\mycompany\sistem_distribusi\model\Vertex.java
-C:\Smt3\SD\Tubes\sistem_distribusi_paket\src\main\java\com\mycompany\sistem_distribusi\Sistem_distribusi.java
-C:\Smt3\SD\Tubes\sistem_distribusi_paket\src\main\java\com\mycompany\sistem_distribusi\view\Login.java
-C:\Smt3\SD\Tubes\sistem_distribusi_paket\src\main\java\com\mycompany\sistem_distribusi\view\ManageKurir.java
->>>>>>> 08c58fbc653388bdab1e796f7fe44f1a647bd08d
