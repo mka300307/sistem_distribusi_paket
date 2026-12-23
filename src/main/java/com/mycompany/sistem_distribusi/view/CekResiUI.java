@@ -17,6 +17,7 @@ public class CekResiUI extends javax.swing.JFrame {
      */
     public CekResiUI() {
         initComponents();
+        setLocationRelativeTo(null);
     }
 
     /**

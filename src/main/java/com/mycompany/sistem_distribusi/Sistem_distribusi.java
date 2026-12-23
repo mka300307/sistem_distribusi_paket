@@ -43,6 +43,8 @@ public class Sistem_distribusi {
             );
 
             dashboard.setVisible(true);
+            dashboard.setLocationRelativeTo(null);
+
         });
     }
 }
