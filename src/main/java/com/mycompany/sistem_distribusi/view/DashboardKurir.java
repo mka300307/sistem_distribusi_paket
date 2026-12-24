@@ -11,6 +11,7 @@ import com.mycompany.sistem_distribusi.services.PaketService;
 import com.mycompany.sistem_distribusi.services.RuteService;
 import com.mycompany.sistem_distribusi.strukturdata.SllKurir;
 import com.mycompany.sistem_distribusi.strukturdata.SllPaket;
+import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
 /**
@@ -93,6 +94,7 @@ public class DashboardKurir extends javax.swing.JFrame {
         jMenu1 = new javax.swing.JMenu();
         jMenuItem1 = new javax.swing.JMenuItem();
         jMenuItem2 = new javax.swing.JMenuItem();
+        Keluar = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -122,6 +124,10 @@ public class DashboardKurir extends javax.swing.JFrame {
 
         jMenuItem2.setText("Dashboard Kurir");
         jMenu1.add(jMenuItem2);
+
+        Keluar.setText("Keluar");
+        Keluar.addActionListener(this::KeluarActionPerformed);
+        jMenu1.add(Keluar);
 
         jMenuBar1.add(jMenu1);
 
@@ -169,12 +175,29 @@ public class DashboardKurir extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_jMenuItem1ActionPerformed
 
+    private void KeluarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_KeluarActionPerformed
+        int konfirmasi = JOptionPane.showConfirmDialog(
+                this,
+                "Apakah kamu yakin ingin keluar dari akun?",
+                "Konfirmasi Logout",
+                JOptionPane.YES_NO_OPTION
+        );
+
+        if (konfirmasi == JOptionPane.YES_OPTION) {
+            Login login = new Login(daftarKurir, daftarPaket, graph);
+            login.setLocationRelativeTo(null);
+            login.setVisible(true);
+            this.dispose();
+        }
+    }//GEN-LAST:event_KeluarActionPerformed
+
     /**
      * @param args the command line arguments
      */
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JMenuItem Keluar;
     private javax.swing.JButton btnManageKurir;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JMenu jMenu1;

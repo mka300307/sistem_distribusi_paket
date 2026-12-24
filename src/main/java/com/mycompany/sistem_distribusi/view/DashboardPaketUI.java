@@ -9,6 +9,7 @@ import com.mycompany.sistem_distribusi.model.Paket;
 import com.mycompany.sistem_distribusi.services.PaketService;
 import com.mycompany.sistem_distribusi.strukturdata.SllKurir;
 import com.mycompany.sistem_distribusi.strukturdata.SllPaket;
+import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
 /**
@@ -115,6 +116,7 @@ public class DashboardPaketUI extends javax.swing.JFrame {
         jMenu1 = new javax.swing.JMenu();
         jMenuItem1 = new javax.swing.JMenuItem();
         jMenuItem2 = new javax.swing.JMenuItem();
+        jMenuItem3 = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -143,6 +145,10 @@ public class DashboardPaketUI extends javax.swing.JFrame {
         jMenuItem2.setText("Dashboard Kurir");
         jMenuItem2.addActionListener(this::jMenuItem2ActionPerformed);
         jMenu1.add(jMenuItem2);
+
+        jMenuItem3.setText("Keluar");
+        jMenuItem3.addActionListener(this::jMenuItem3ActionPerformed);
+        jMenu1.add(jMenuItem3);
 
         jMenuBar1.add(jMenu1);
 
@@ -199,6 +205,22 @@ public class DashboardPaketUI extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_jMenuItem2ActionPerformed
 
+    private void jMenuItem3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem3ActionPerformed
+        int konfirmasi = JOptionPane.showConfirmDialog(
+                this,
+                "Apakah kamu yakin ingin keluar dari akun?",
+                "Konfirmasi Logout",
+                JOptionPane.YES_NO_OPTION
+        );
+
+        if (konfirmasi == JOptionPane.YES_OPTION) {
+            Login login = new Login(daftarKurir, daftarPaket, graph);
+            login.setLocationRelativeTo(null);
+            login.setVisible(true);
+            this.dispose();
+        }
+    }//GEN-LAST:event_jMenuItem3ActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -209,6 +231,7 @@ public class DashboardPaketUI extends javax.swing.JFrame {
     private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JMenuItem jMenuItem1;
     private javax.swing.JMenuItem jMenuItem2;
+    private javax.swing.JMenuItem jMenuItem3;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable tblPaket;
     // End of variables declaration//GEN-END:variables
