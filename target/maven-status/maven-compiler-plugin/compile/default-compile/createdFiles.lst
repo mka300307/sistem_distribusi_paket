@@ -29,6 +29,7 @@ com\mycompany\sistem_distribusi\services\KurirService.class
 com\mycompany\sistem_distribusi\Sistem_distribusi.class
 com\mycompany\sistem_distribusi\services\RuteService.class
 com\mycompany\sistem_distribusi\strukturdata\SllPaket.class
+com\mycompany\sistem_distribusi\CheckResi.class
 com\mycompany\sistem_distribusi\view\DashboardKurir.class
 com\mycompany\sistem_distribusi\services\PaketService.class
 com\mycompany\sistem_distribusi\view\DashboardPaketUI.class
