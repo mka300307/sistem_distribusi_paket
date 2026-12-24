@@ -3,6 +3,13 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package com.mycompany.sistem_distribusi.view;
+import com.mycompany.sistem_distribusi.model.Kurir;
+import com.mycompany.sistem_distribusi.model.Paket;
+import com.mycompany.sistem_distribusi.services.PaketService;
+import com.mycompany.sistem_distribusi.strukturdata.SllKurir;
+import com.mycompany.sistem_distribusi.strukturdata.SllPaket;
+import java.time.format.DateTimeFormatter;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -11,13 +18,40 @@ package com.mycompany.sistem_distribusi.view;
 public class CekResiUI extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CekResiUI.class.getName());
+    private SllPaket daftarPaket;
+    private SllKurir daftarKurir;
+    private PaketService paketService;
+
+    private final DateTimeFormatter formatWaktu = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm");
 
     /**
      * Creates new form CekResiUI
      */
-    public CekResiUI() {
+    public CekResiUI(SllPaket daftarPaket, SllKurir daftarKurir) {
         initComponents();
+
+        this.daftarPaket = daftarPaket;
+        this.daftarKurir = daftarKurir;
+
+        this.paketService = new PaketService(daftarPaket, daftarKurir);
+
         setLocationRelativeTo(null);
+
+        kosongkanDetail();
+    }
+    
+    private void kosongkanDetail() {
+        lblNoResi.setText("-");
+        lblPenerima.setText("-");
+        lblTujuan.setText("-");
+        lblKurir.setText("-");
+        lblKategori.setText("-");
+        lblJarak.setText("-");
+        lblBerat.setText("-");
+        lblHarga.setText("-");
+        lblWaktuMulai.setText("-");
+        lblEstimasi.setText("-");
+        lblStatus.setText("Status");
     }
 
     /**
@@ -198,6 +232,7 @@ public class CekResiUI extends javax.swing.JFrame {
         );
 
         btnCekResi.setText("Check");
+        btnCekResi.addActionListener(this::btnCekResiActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -211,17 +246,16 @@ public class CekResiUI extends javax.swing.JFrame {
                     .addGroup(layout.createSequentialGroup()
                         .addGap(12, 12, 12)
                         .addComponent(jLabel2)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(layout.createSequentialGroup()
-                                .addGap(6, 6, 6)
-                                .addComponent(btnCekResi, javax.swing.GroupLayout.PREFERRED_SIZE, 61, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(btnCekResi, javax.swing.GroupLayout.PREFERRED_SIZE, 61, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap())
             .addGroup(layout.createSequentialGroup()
                 .addGap(161, 161, 161)
                 .addComponent(jLabel6)
-                .addContainerGap(164, Short.MAX_VALUE))
+                .addContainerGap(216, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -230,12 +264,11 @@ public class CekResiUI extends javax.swing.JFrame {
                 .addGap(15, 15, 15)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel2)
-                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(btnCekResi)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnCekResi))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(39, 39, 39))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         pack();
@@ -245,30 +278,77 @@ public class CekResiUI extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_jTextField1ActionPerformed
 
+    private void btnCekResiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCekResiActionPerformed
+        String noResi = jTextField1.getText().trim();
+        if (noResi.isEmpty()) {
+            JOptionPane.showMessageDialog(this,
+                    "Masukkan nomor resi terlebih dahulu!");
+            return;
+        }
+
+        // Cari paket berdasarkan nomor resi
+        Paket paket = paketService.cekResi(noResi);
+
+        if (paket == null) {
+            kosongkanDetail();
+
+            JOptionPane.showMessageDialog(this,
+                    "Nomor resi tidak ditemukan!");
+
+            return;
+        }
+
+        // Ambil data kurir
+        Kurir kurir = daftarKurir.search(paket.getIdKurir());
+
+        // Tampilkan detail paket
+        lblNoResi.setText(paket.getIdPaket());
+        lblPenerima.setText(paket.getNamaPenerima());
+        lblTujuan.setText(paket.getTujuan().getNama());
+
+        lblKurir.setText(
+                kurir != null ? kurir.getNama() : "-"
+        );
+
+        lblKategori.setText(paket.getKategori().toString());
+
+        lblJarak.setText(
+                String.format("%.2f km", paket.getJarak())
+        );
+
+        lblBerat.setText(
+                String.format("%.2f kg", paket.getBerat())
+        );
+
+        lblHarga.setText(
+                String.format("Rp %,d", paket.getHarga())
+        );
+
+        // Tampilkan waktu mulai
+        if (paket.getWaktuMulai() != null) {
+            lblWaktuMulai.setText(
+                    paket.getWaktuMulai().format(formatWaktu)
+            );
+        } else {
+            lblWaktuMulai.setText("-");
+        }
+
+        // Tampilkan estimasi kedatangan
+        if (paket.getEstimasiTiba() != null) {
+            lblEstimasi.setText(
+                    paket.getEstimasiTiba().format(formatWaktu)
+            );
+        } else {
+            lblEstimasi.setText("-");
+        }
+
+        // Tampilkan status
+        lblStatus.setText("Status: " + paket.getStatus());
+    }//GEN-LAST:event_btnCekResiActionPerformed
+
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new CekResiUI().setVisible(true));
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCekResi;
