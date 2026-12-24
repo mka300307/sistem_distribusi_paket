@@ -5,12 +5,14 @@
 package com.mycompany.sistem_distribusi.strukturdata;
 
 import com.mycompany.sistem_distribusi.model.Kurir;
+import java.io.Serializable;
 
 /**
  *
  * @author attau
  */
-public class SllKurir {
+public class SllKurir implements Serializable {
+    private static final long serialVersionUID = 1L;
     private NodeKurir head;
 
     public SllKurir() {

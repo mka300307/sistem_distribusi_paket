@@ -6,6 +6,7 @@ package com.mycompany.sistem_distribusi.strukturdata;
 
 import com.mycompany.sistem_distribusi.model.Paket;
 import java.util.ArrayList;
+import java.io.Serializable;
 
 /**
  *
@@ -13,8 +14,9 @@ import java.util.ArrayList;
  */
 
 
-public class SllPaket {
+public class SllPaket implements Serializable {
    private NodePaket head = null;
+   private static final long serialVersionUID = 1L;
 
    public SllPaket() {
    }

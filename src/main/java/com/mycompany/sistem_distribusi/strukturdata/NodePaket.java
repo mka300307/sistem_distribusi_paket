@@ -5,12 +5,14 @@
 package com.mycompany.sistem_distribusi.strukturdata;
 
 import com.mycompany.sistem_distribusi.model.Paket;
+import java.io.Serializable;
 
 /**
  *
  * @author attau
  */
-public class NodePaket {
+public class NodePaket implements Serializable {
+    private static final long serialVersionUID = 1L;
     Paket data;
     NodePaket berikut;
 

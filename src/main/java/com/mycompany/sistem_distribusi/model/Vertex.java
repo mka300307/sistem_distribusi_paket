@@ -3,7 +3,8 @@ package com.mycompany.sistem_distribusi.model;
 import java.io.Serializable;
 
 
-public class Vertex {
+public class Vertex implements Serializable {
+    private static final long serialVersionUID = 1L;
     private int id;
     private String nama;
 
