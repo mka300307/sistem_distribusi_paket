@@ -3,6 +3,12 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package com.mycompany.sistem_distribusi.view;
+import com.mycompany.sistem_distribusi.model.Kurir;
+import com.mycompany.sistem_distribusi.services.AutentikasiService;
+import com.mycompany.sistem_distribusi.strukturdata.SllKurir;
+import com.mycompany.sistem_distribusi.strukturdata.SllPaket;
+import com.mycompany.sistem_distribusi.graph.Graph;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -11,12 +17,28 @@ package com.mycompany.sistem_distribusi.view;
 public class Login extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Login.class.getName());
+    private SllKurir daftarKurir;
+    private SllPaket daftarPaket;
+    private Graph graph;
+    private AutentikasiService autentikasiService;
 
     /**
      * Creates new form Login
      */
-    public Login() {
+    public Login(
+            SllKurir daftarKurir,
+            SllPaket daftarPaket,
+            Graph graph) {
+
         initComponents();
+
+        this.daftarKurir = daftarKurir;
+        this.daftarPaket = daftarPaket;
+        this.graph = graph;
+
+        this.autentikasiService =
+                new AutentikasiService(daftarKurir);
+
         setLocationRelativeTo(null);
     }
 
@@ -88,7 +110,48 @@ public class Login extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        // TODO add your handling code here:
+        String username = jTextField1.getText().trim();
+        String password = jTextField2.getText();
+
+        // Validasi input kosong
+        if (username.isEmpty() || password.isEmpty()) {
+            JOptionPane.showMessageDialog(this,
+                    "Username dan password wajib diisi!");
+            return;
+        }
+
+        if (username.equals("admin") && password.equals("Password123!")) {
+
+            JOptionPane.showMessageDialog(this, "Login Admin berhasil!");
+
+            DashboardPaketUI frame = new DashboardPaketUI(daftarPaket, daftarKurir, graph);
+
+            frame.setLocationRelativeTo(null);
+            frame.setVisible(true);
+
+            this.dispose();
+            return;
+        }
+
+        // Login sebagai Kurir
+        Kurir kurir = autentikasiService.loginKurir(username, password);
+
+        if (kurir == null) {
+            JOptionPane.showMessageDialog(this,
+                    "Username atau password salah!");
+            return;
+        }
+
+        JOptionPane.showMessageDialog(this,
+                "Login berhasil. Selamat datang, " + kurir.getNama());
+
+        DaftarPaketKurir frame =
+                new DaftarPaketKurir(kurir, daftarPaket, daftarKurir, graph);
+
+        frame.setLocationRelativeTo(null);
+        frame.setVisible(true);
+
+        this.dispose();
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
@@ -98,27 +161,7 @@ public class Login extends javax.swing.JFrame {
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
 
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new Login().setVisible(true));
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;

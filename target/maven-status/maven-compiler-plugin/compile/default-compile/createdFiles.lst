@@ -22,7 +22,9 @@ com\mycompany\sistem_distribusi\view\DashboardPaketUI$1.class
 com\mycompany\sistem_distribusi\strukturdata\NodePaket.class
 com\mycompany\sistem_distribusi\view\ManageKurir$1.class
 com\mycompany\sistem_distribusi\graph\Graph.class
+com\mycompany\sistem_distribusi\view\DaftarPaketKurir.class
 com\mycompany\sistem_distribusi\strukturdata\SllKurir.class
+com\mycompany\sistem_distribusi\view\DaftarPaketKurir$1.class
 com\mycompany\sistem_distribusi\services\KurirService.class
 com\mycompany\sistem_distribusi\Sistem_distribusi.class
 com\mycompany\sistem_distribusi\services\RuteService.class
