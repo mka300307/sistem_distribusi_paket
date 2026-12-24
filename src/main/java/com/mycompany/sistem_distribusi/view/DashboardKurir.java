@@ -12,6 +12,7 @@ import com.mycompany.sistem_distribusi.services.RuteService;
 import com.mycompany.sistem_distribusi.strukturdata.SllKurir;
 import com.mycompany.sistem_distribusi.strukturdata.SllPaket;
 import javax.swing.JOptionPane;
+import javax.swing.SwingUtilities;
 import javax.swing.table.DefaultTableModel;
 
 /**
@@ -115,6 +116,7 @@ public class DashboardKurir extends javax.swing.JFrame {
         jLabel1.setText("Dashboard Kurir");
 
         btnManageKurir.setText("Manage Kurir");
+        btnManageKurir.addActionListener(this::btnManageKurirActionPerformed);
 
         jMenu1.setText("File");
 
@@ -190,6 +192,16 @@ public class DashboardKurir extends javax.swing.JFrame {
             this.dispose();
         }
     }//GEN-LAST:event_KeluarActionPerformed
+
+    private void btnManageKurirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnManageKurirActionPerformed
+        ManageKurir dashboard = new ManageKurir(
+            daftarKurir
+        );
+
+        dashboard.setVisible(true);
+        dashboard.setLocationRelativeTo(null);
+        this.dispose();
+    }//GEN-LAST:event_btnManageKurirActionPerformed
 
     /**
      * @param args the command line arguments

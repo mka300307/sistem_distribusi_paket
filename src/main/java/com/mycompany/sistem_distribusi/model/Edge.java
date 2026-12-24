@@ -1,10 +1,8 @@
 package com.mycompany.sistem_distribusi.model;
 
-import java.io.Serializable;
 
 
-public class Edge implements Serializable {
-    private static final long serialVersionUID = 1L;
+public class Edge {
     private Vertex vertexAwal;
     private Vertex vertexTujuan;
     private double jarak;

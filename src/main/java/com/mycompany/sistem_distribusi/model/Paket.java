@@ -1,11 +1,12 @@
 package com.mycompany.sistem_distribusi.model;
 import com.mycompany.sistem_distribusi.model.enums.StatusPaket;
 import java.time.LocalDateTime;
+import java.io.Serializable;
 
 
 
-public class Paket {
-
+public class Paket implements Serializable {
+    private static final long serialVersionUID = 1L;
     private static int nomorUrut = 1;
 
     private final String idPaket;
@@ -114,6 +115,10 @@ public class Paket {
 
     public LocalDateTime getEstimasiTiba() {
         return estimasiTiba;
+    }
+    
+    public static void setNomorUrut(int nomor) {
+        nomorUrut = nomor;
     }
 
     @Override

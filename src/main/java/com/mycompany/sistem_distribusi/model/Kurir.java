@@ -4,12 +4,13 @@ import com.mycompany.sistem_distribusi.model.enums.StatusKurir;
 import com.mycompany.sistem_distribusi.model.enums.StatusPaket;
 import com.mycompany.sistem_distribusi.strukturdata.NodePaket;
 import com.mycompany.sistem_distribusi.strukturdata.SllPaket;
+import java.io.Serializable;
 
 
-public class Kurir {
+public class Kurir implements Serializable {
 
     private static int nomorUrut = 1;
-
+    private static final long serialVersionUID = 1L;
     private final String idKurir;
     private String nama;
     private String username;
@@ -84,6 +85,10 @@ public class Kurir {
 
     public SllPaket getDaftarPaket() {
         return daftarPaket;
+    }
+    
+    public static void setNomorUrut(int nomor) {
+        nomorUrut = nomor;
     }
     
     @Override
