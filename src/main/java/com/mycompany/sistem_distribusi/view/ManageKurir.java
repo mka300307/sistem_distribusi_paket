@@ -3,9 +3,13 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package com.mycompany.sistem_distribusi.view;
+import com.mycompany.sistem_distribusi.graph.Graph;
 import com.mycompany.sistem_distribusi.model.Kurir;
 import com.mycompany.sistem_distribusi.services.KurirService;
+import com.mycompany.sistem_distribusi.services.PaketService;
+import com.mycompany.sistem_distribusi.services.RuteService;
 import com.mycompany.sistem_distribusi.strukturdata.SllKurir;
+import com.mycompany.sistem_distribusi.strukturdata.SllPaket;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 import javax.swing.table.DefaultTableModel;
@@ -19,17 +23,25 @@ public class ManageKurir extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ManageKurir.class.getName());
     private SllKurir daftarKurir;
-    private KurirService kurirService;
+    private KurirService kurirService; 
+    private PaketService paketService;
+    private Graph graph;
+    private RuteService ruteService;
+    private SllPaket daftarPaket;
 
     /**
      * Creates new form ManageKurir
      * @param daftarKurir
      */
-    public ManageKurir(SllKurir daftarKurir) {
+    public ManageKurir(SllKurir daftarKurir, SllPaket daftarPaket, Graph graph) {
         initComponents();
 
         this.daftarKurir = daftarKurir;
+        this.daftarPaket = daftarPaket;
+        this.graph = graph;
+
         this.kurirService = new KurirService(daftarKurir);
+        this.paketService = new PaketService(daftarPaket, daftarKurir);
 
         inisialisasiTabel();
         setLocationRelativeTo(null);
@@ -299,7 +311,19 @@ public class ManageKurir extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        // TODO add your handling code here:
+        int konfirmasi = JOptionPane.showConfirmDialog(
+                this,
+                "Apakah kamu yakin ingin keluar dari akun?",
+                "Konfirmasi Logout",
+                JOptionPane.YES_NO_OPTION
+        );
+
+        if (konfirmasi == JOptionPane.YES_OPTION) {
+            Login login = new Login(daftarKurir, daftarPaket, graph);
+            login.setLocationRelativeTo(null);
+            login.setVisible(true);
+            this.dispose();
+        }
     }//GEN-LAST:event_jButton1ActionPerformed
 
     /**

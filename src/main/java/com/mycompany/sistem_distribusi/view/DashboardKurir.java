@@ -195,7 +195,9 @@ public class DashboardKurir extends javax.swing.JFrame {
 
     private void btnManageKurirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnManageKurirActionPerformed
         ManageKurir dashboard = new ManageKurir(
-            daftarKurir
+            daftarKurir,
+            daftarPaket,
+            graph
         );
 
         dashboard.setVisible(true);
