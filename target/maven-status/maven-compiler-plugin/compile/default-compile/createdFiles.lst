@@ -3,6 +3,7 @@ com\mycompany\sistem_distribusi\view\ManageKurir.class
 com\mycompany\sistem_distribusi\graph\PriorityQueue.class
 com\mycompany\sistem_distribusi\graph\DataGraph.class
 com\mycompany\sistem_distribusi\view\ManagePaketUI.class
+com\mycompany\sistem_distribusi\view\ManagePaketUI$2.class
 com\mycompany\sistem_distribusi\strukturdata\NodeKurir.class
 com\mycompany\sistem_distribusi\model\KategoriPengantaran.class
 com\mycompany\sistem_distribusi\view\Login.class
