@@ -10,6 +10,7 @@ import com.mycompany.sistem_distribusi.model.KategoriPengantaran;
 import com.mycompany.sistem_distribusi.model.Kurir;
 import com.mycompany.sistem_distribusi.model.Paket;
 import com.mycompany.sistem_distribusi.model.Vertex;
+import com.mycompany.sistem_distribusi.model.enums.StatusKurir;
 import com.mycompany.sistem_distribusi.services.PaketService;
 import com.mycompany.sistem_distribusi.services.RuteService;
 import com.mycompany.sistem_distribusi.strukturdata.SllKurir;
@@ -30,6 +31,7 @@ public class ManagePaketUI extends javax.swing.JFrame {
     private Graph graph;
     private RuteService ruteService;
     private SllPaket daftarPaket;
+    private String idPaketDipilih = null;
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ManagePaketUI.class.getName());
 
@@ -79,12 +81,22 @@ public class ManagePaketUI extends javax.swing.JFrame {
             cbKategori.addItem(kategori.toString());
         }
 
+        // Memperbarui status kurir
+        paketService.periksaSemuaPaket();
+
+        // Hanya menampilkan kurir yang tersedia
         cbKurir.removeAllItems();
 
         NodeKurir bantu = daftarKurir.getHead();
 
         while (bantu != null) {
-            cbKurir.addItem(bantu.getData().getNama());
+
+            Kurir kurir = bantu.getData();
+
+            if (kurir.getStatus() == StatusKurir.TERSEDIA) {
+                cbKurir.addItem(kurir.getNama());
+            }
+
             bantu = bantu.getBerikut();
         }
     }
@@ -137,11 +149,62 @@ public class ManagePaketUI extends javax.swing.JFrame {
                 paket.getStatus()
             });
         }
+        
+        tblPaket.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                int baris = tblPaket.getSelectedRow();
+
+                if (baris == -1) {
+                    return;
+                }
+
+                String status = tblPaket.getValueAt(baris, 8).toString();
+
+                if (!status.equals("DIPROSES")) {
+                    idPaketDipilih = null;
+
+                    JOptionPane.showMessageDialog(
+                        ManagePaketUI.this,
+                        "Hanya paket dengan status DIPROSES yang bisa diperbarui."
+                    );
+                    return;
+                }
+
+                idPaketDipilih = tblPaket.getValueAt(baris, 0).toString();
+
+                // Masukkan data tabel ke form
+                tfPenerima.setText(tblPaket.getValueAt(baris, 1).toString());
+                tfBeratPaket.setText(tblPaket.getValueAt(baris, 5).toString());
+
+                cbLokasiTujuan.setSelectedItem(
+                    tblPaket.getValueAt(baris, 3).toString()
+                );
+
+                cbKategori.setSelectedItem(
+                    tblPaket.getValueAt(baris, 6).toString()
+                );
+
+                // Pilih kurir berdasarkan ID kurir
+                String idKurir = tblPaket.getValueAt(baris, 2).toString();
+                NodeKurir bantu = daftarKurir.getHead();
+
+                while (bantu != null) {
+                    if (bantu.getData().getIdKurir().equals(idKurir)) {
+                        cbKurir.setSelectedItem(bantu.getData().getNama());
+                        break;
+                    }
+                    bantu = bantu.getBerikut();
+                }
+            }
+        });
     }
     
     private java.util.ArrayList<Paket> getDaftarPaket() {
         return daftarPaket.toArrayList();
     }
+    
+    
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -168,6 +231,7 @@ public class ManagePaketUI extends javax.swing.JFrame {
         jLabel7 = new javax.swing.JLabel();
         cbKategori = new javax.swing.JComboBox<>();
         cbKurir = new javax.swing.JComboBox<>();
+        btnUpdate = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -210,14 +274,13 @@ public class ManagePaketUI extends javax.swing.JFrame {
 
         cbKurir.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
+        btnUpdate.setText("Update Paket");
+        btnUpdate.addActionListener(this::btnUpdateActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addGap(0, 0, Short.MAX_VALUE)
-                .addComponent(filler1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(102, 102, 102))
             .addGroup(layout.createSequentialGroup()
                 .addGap(30, 30, 30)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -240,21 +303,29 @@ public class ManagePaketUI extends javax.swing.JFrame {
                                 .addGap(0, 0, Short.MAX_VALUE))))
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(layout.createSequentialGroup()
-                                .addGap(49, 49, 49)
-                                .addComponent(jLabel7)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(cbKurir, javax.swing.GroupLayout.PREFERRED_SIZE, 128, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(56, 56, 56)
-                                .addComponent(btnAddPaket))
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addGroup(layout.createSequentialGroup()
+                                    .addGap(0, 0, Short.MAX_VALUE)
+                                    .addComponent(filler1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGroup(layout.createSequentialGroup()
+                                    .addGap(49, 49, 49)
+                                    .addComponent(jLabel7)
+                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                    .addComponent(cbKurir, javax.swing.GroupLayout.PREFERRED_SIZE, 128, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(btnUpdate)
+                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                    .addComponent(btnAddPaket)))
                             .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 573, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addContainerGap(29, Short.MAX_VALUE))))
             .addGroup(layout.createSequentialGroup()
-                .addComponent(btnBackManagePaket, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jLabel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(btnBackManagePaket, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(jLabel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                 .addContainerGap())
         );
         layout.setVerticalGroup(
@@ -285,7 +356,8 @@ public class ManagePaketUI extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel7)
                     .addComponent(cbKurir, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnAddPaket))
+                    .addComponent(btnAddPaket)
+                    .addComponent(btnUpdate))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 175, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(17, 17, 17))
@@ -468,6 +540,56 @@ public class ManagePaketUI extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btnAddPaketActionPerformed
 
+    private void btnUpdateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUpdateActionPerformed
+        if (idPaketDipilih == null) {
+            JOptionPane.showMessageDialog(this,
+                "Pilih paket yang masih DIPROSES terlebih dahulu.");
+            return;
+        }
+
+        String namaKurir = cbKurir.getSelectedItem() == null
+                ? null : cbKurir.getSelectedItem().toString();
+
+        if (namaKurir == null) {
+            JOptionPane.showMessageDialog(this,
+                "Pilih kurir pengganti terlebih dahulu.");
+            return;
+        }
+
+        String idKurirBaru = null;
+        NodeKurir bantu = daftarKurir.getHead();
+
+        while (bantu != null) {
+            if (bantu.getData().getNama().equals(namaKurir)) {
+                idKurirBaru = bantu.getData().getIdKurir();
+                break;
+            }
+            bantu = bantu.getBerikut();
+        }
+
+        if (idKurirBaru == null) {
+            JOptionPane.showMessageDialog(this,
+                "Kurir tidak ditemukan.");
+            return;
+        }
+
+        boolean berhasil = paketService.tugaskanUlangPaket(
+            idPaketDipilih, idKurirBaru
+        );
+
+        if (berhasil) {
+            JOptionPane.showMessageDialog(this,
+                "Kurir paket berhasil diperbarui.");
+
+            idPaketDipilih = null;
+            tampilkanPaket();
+            inisialisasiComboBox();
+        } else {
+            JOptionPane.showMessageDialog(this,
+                "Paket gagal diperbarui. Pastikan paket belum memiliki kurir dan kurir tersedia.");
+        }
+    }//GEN-LAST:event_btnUpdateActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -475,6 +597,7 @@ public class ManagePaketUI extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAddPaket;
     private javax.swing.JButton btnBackManagePaket;
+    private javax.swing.JButton btnUpdate;
     private javax.swing.JComboBox<String> cbKategori;
     private javax.swing.JComboBox<String> cbKurir;
     private javax.swing.JComboBox<String> cbLokasiTujuan;

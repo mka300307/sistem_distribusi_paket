@@ -143,5 +143,41 @@ public class PaketService {
             bantuKurir = bantuKurir.getBerikut();
         }
     }
+    
+    
+    public boolean tugaskanUlangPaket(String idPaket, String idKurirBaru) {
+
+        Paket paket = daftarPaket.search(idPaket);
+        Kurir kurirBaru = daftarKurir.search(idKurirBaru);
+
+        // Validasi paket dan kurir
+        if (paket == null || kurirBaru == null) {
+            return false;
+        }
+
+        // Paket hanya boleh ditugaskan ulang jika masih diproses
+        if (paket.getStatus() != StatusPaket.DIPROSES) {
+            return false;
+        }
+
+        // Pastikan paket belum ditugaskan ke kurir lain
+        if (paket.getIdKurir() != null) {
+            return false;
+        }
+
+        // Periksa apakah kurir baru sudah memiliki paket ini
+        if (kurirBaru.getDaftarPaket().search(idPaket) != null) {
+            return false;
+        }
+
+        // Tetapkan kurir baru
+        paket.tugaskanKeKurir(idKurirBaru);
+
+        // Masukkan paket ke daftar paket kurir baru
+        kurirBaru.getDaftarPaket().insertLast(paket);
+
+        return true;
+    }
+
 }
 
